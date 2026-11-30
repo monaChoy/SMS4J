@@ -1,11 +1,16 @@
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">sms4j v3.3.5</h1>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">sms4j v3.3.6</h1>
 <h4 align="center" style="margin: 30px 0 30px; font-weight: bold;">sms4j -- 让发送短信变的更简单</h4>
 <p align="center">
 <a href="https://gitee.com/dromara/sms4j/stargazers"><img src="https://gitee.com/dromara/sms4j/badge/star.svg?theme=gvp"></a>
 <a href="https://gitee.com/dromara/sms4j/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-green"></a>
-<a href="https://gitee.com/dromara/sms4j"><img src="https://img.shields.io/badge/version-v3.3.5-blue"></a>
+<a href="https://gitee.com/dromara/sms4j"><img src="https://img.shields.io/badge/version-v3.3.6-blue"></a>
 </p>
 <img src="/public/logo.png">
+
+  
+##项目推荐  
+[herald](https://gitee.com/MR-wind/herald)  
+ 一次调用，全渠道可靠送达。类 MQ 的投递语义、可热插拔的协议插件、配置驱动的工作流，以及 AI 可以直接操作的管理面。短信，邮件，钉钉各种推送一键全达！
 
 ## 前言
 

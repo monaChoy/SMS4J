@@ -138,10 +138,11 @@ public class SmsUtils {
      * 将手机号码 添加+86中国的电话国际区号前缀
      *
      * @param phones 手机号码集合
+     * @param isChinese 是否是中国区手机号，如果为true则自动添加+86前缀
      * @return 结果字符串
      */
-    public static String addCodePrefixIfNot(List<String> phones) {
-        return CollUtil.join(phones, StrUtil.COMMA, SmsUtils::addCodePrefixIfNot);
+    public static String addCodePrefixIfNot(List<String> phones, boolean isChinese) {
+        return isChinese ? CollUtil.join(phones, StrUtil.COMMA, SmsUtils::addCodePrefixIfNot) : CollUtil.join(phones, StrUtil.COMMA);
     }
 
     /**
@@ -152,6 +153,22 @@ public class SmsUtils {
      */
     public static String addCodePrefixIfNot(String phone) {
         return StrUtil.addPrefixIfNot(phone, "+86");
+    }
+
+    /**
+     * 将手机号码 添加+86电话区号前缀
+     *
+     * @param phones 手机号码
+     * @return 结果字符串集
+     */
+    public static List<String>addCodePrefixIfNot(List<String> phones) {
+        if (CollUtil.isEmpty(phones)){
+            return Collections.emptyList();
+        }
+        // 工具方法不应修改调用方传入的号码列表，避免上层复用列表时出现隐式副作用。
+        List<String> result = new ArrayList<>(phones);
+        result.replaceAll(SmsUtils::addCodePrefixIfNot);
+        return result;
     }
 
     /**

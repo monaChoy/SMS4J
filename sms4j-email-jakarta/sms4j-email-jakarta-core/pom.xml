@@ -9,6 +9,7 @@
     </parent>
 
     <artifactId>sms4j-email-jakarta-core</artifactId>
+    <name>sms4j-email-jakarta-core</name>
     <description>email依赖引入包</description>
 
     <dependencies>
@@ -26,6 +27,11 @@
         <dependency>
             <groupId>jakarta.activation</groupId>
             <artifactId>jakarta.activation-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
         </dependency>
     </dependencies>
 

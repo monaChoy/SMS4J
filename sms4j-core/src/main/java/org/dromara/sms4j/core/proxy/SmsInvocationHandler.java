@@ -6,6 +6,7 @@ import org.dromara.sms4j.api.entity.SmsResponse;
 import org.dromara.sms4j.api.proxy.SmsProcessor;
 
 import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Objects;
 
@@ -33,8 +34,8 @@ public class SmsInvocationHandler implements InvocationHandler {
         try {
             result = method.invoke(smsBlend, objects);
         } catch (Exception e) {
-            //错误执行器
-            doErrorHandleProcess(smsBlend, method, objects,e);
+            // method.invoke 会包装真实业务异常，异常处理器需要看到原始异常类型和消息。
+            doErrorHandleProcess(smsBlend, method, objects, unwrapException(e));
         }
         //后置执行器
         return doPostrocess(smsBlend, method, objects, result);
@@ -54,9 +55,32 @@ public class SmsInvocationHandler implements InvocationHandler {
      * 异常执行器
      * */
     public void doErrorHandleProcess(Object o, Method method, Object[] objects,Exception e) throws RuntimeException{
+        RuntimeException toThrow = null;
         for (SmsProcessor processor : SmsProxyFactory.getProcessors()) {
-            processor.exceptionHandleProcessor(method, o, objects,e);
+            try {
+                processor.exceptionHandleProcessor(method, o, objects,e);
+            } catch (RuntimeException ex) {
+                // 所有执行器都应有机会做状态清理（如回滚计数），因此不中断循环；
+                // 只要有执行器抛出异常，最终仍将首个异常抛给调用方，调用方可见行为不变。
+                if (toThrow == null) {
+                    toThrow = ex;
+                }
+            }
         }
+        if (toThrow != null) {
+            throw toThrow;
+        }
+    }
+
+    private Exception unwrapException(Exception e) {
+        if (e instanceof InvocationTargetException) {
+            Throwable target = ((InvocationTargetException) e).getTargetException();
+            if (target instanceof Exception) {
+                return (Exception) target;
+            }
+            return new RuntimeException(target);
+        }
+        return e;
     }
 
     /**
